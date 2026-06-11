@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>北京吃的牛逼榜</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: #0f0f0f;
+      font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 60px 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 780px;
+    }
+
+    /* ========== 标题区 ========== */
+    .header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+    .header .label {
+      font-size: 11px;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: #c9a96e;
+      margin-bottom: 16px;
+    }
+    .header h1 {
+      font-size: 40px;
+      font-weight: 300;
+      color: #f5f0e8;
+      letter-spacing: 6px;
+    }
+    .header .subtitle {
+      margin-top: 14px;
+      font-size: 13px;
+      color: #444;
+      letter-spacing: 2px;
+    }
+    .divider {
+      width: 40px;
+      height: 1px;
+      background: #c9a96e;
+      margin: 20px auto 0;
+    }
+
+    /* ========== 分类区块 ========== */
+    .tier {
+      margin-bottom: 48px;
+    }
+
+    /* 分类标题 */
+    .tier-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 12px;
+      padding: 0 4px;
+    }
+    .tier-badge {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      padding: 4px 12px;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+    .tier-title {
+      font-size: 22px;
+      font-weight: 300;
+      letter-spacing: 4px;
+    }
+    .tier-line {
+      flex: 1;
+      height: 1px;
+      opacity: 0.15;
+    }
+
+    /* T0 夯 — 传说橙 · 琥珀哑光 */
+    .tier-t0 .tier-badge { background: linear-gradient(135deg, #c17f3a, #9a5e1f); color: #f5e6c8; box-shadow: 0 0 14px #c17f3a30; }
+    .tier-t0 .tier-title { color: #c9894a; text-shadow: 0 0 24px #c17f3a25; }
+    .tier-t0 .tier-line  { background: linear-gradient(90deg, #c17f3a, transparent); opacity: 0.35; }
+
+    /* T1 顶级 — 史诗紫 · 暗紫绒面 */
+    .tier-t1 .tier-badge { background: linear-gradient(135deg, #7c4fa0, #572d78); color: #ddc4f5; box-shadow: 0 0 14px #7c4fa030; }
+    .tier-t1 .tier-title { color: #9d6dc0; text-shadow: 0 0 24px #7c4fa025; }
+    .tier-t1 .tier-line  { background: linear-gradient(90deg, #7c4fa0, transparent); opacity: 0.35; }
+
+    /* T2 人上人 — 稀有蓝 · 深海哑蓝 */
+    .tier-t2 .tier-badge { background: linear-gradient(135deg, #2a6496, #1a4870); color: #b8d4f0; box-shadow: 0 0 14px #2a649630; }
+    .tier-t2 .tier-title { color: #4a88b8; text-shadow: 0 0 24px #2a649625; }
+    .tier-t2 .tier-line  { background: linear-gradient(90deg, #2a6496, transparent); opacity: 0.35; }
+
+    /* T3 NPC — 普通绿 · 苔藓暗绿 */
+    .tier-t3 .tier-badge { background: linear-gradient(135deg, #3a7a4a, #265535); color: #b8dcc4; box-shadow: 0 0 14px #3a7a4a30; }
+    .tier-t3 .tier-title { color: #5a9e6a; text-shadow: 0 0 24px #3a7a4a20; }
+    .tier-t3 .tier-line  { background: linear-gradient(90deg, #3a7a4a, transparent); opacity: 0.3; }
+
+    /* T5 拉完了 — 基础灰 · 亮灰哑面 */
+    .tier-t5 .tier-badge { background: linear-gradient(135deg, #c0c0c0, #a0a0a0); color: #1a1a1a; box-shadow: none; }
+    .tier-t5 .tier-title { color: #b0b0b0; }
+    .tier-t5 .tier-line  { background: linear-gradient(90deg, #b0b0b0, transparent); opacity: 0.3; }
+
+    /* ========== 店铺标签网格 ========== */
+    .shop-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 16px 20px;
+      background: #131313;
+      border: 1px solid #1e1e1e;
+    }
+
+    .shop-tag {
+      font-size: 14px;
+      color: #c8bfb0;
+      padding: 7px 16px;
+      border: 1px solid #252525;
+      background: #181818;
+      letter-spacing: 1px;
+      transition: all 0.2s ease;
+      cursor: default;
+      white-space: nowrap;
+    }
+    .shop-tag:hover { border-color: #3a3a3a; color: #e8e0d0; background: #1e1e1e; }
+
+    /* 各 tier hover 左侧高亮色 */
+    .tier-t0 .shop-tag { border-left: 2px solid #c17f3a28; }
+    .tier-t0 .shop-tag:hover { border-left-color: #c17f3a; box-shadow: inset 0 0 12px #c17f3a0c; }
+
+    .tier-t1 .shop-tag { border-left: 2px solid #7c4fa028; }
+    .tier-t1 .shop-tag:hover { border-left-color: #7c4fa0; box-shadow: inset 0 0 12px #7c4fa00c; }
+
+    .tier-t2 .shop-tag { border-left: 2px solid #2a649628; }
+    .tier-t2 .shop-tag:hover { border-left-color: #2a6496; box-shadow: inset 0 0 12px #2a64960c; }
+
+    .tier-t3 .shop-tag { border-left: 2px solid #3a7a4a28; }
+    .tier-t3 .shop-tag:hover { border-left-color: #3a7a4a; box-shadow: inset 0 0 12px #3a7a4a0c; }
+
+    .tier-t5 .shop-tag { border-left: 2px solid #b0b0b028; color: #c8bfb0; }
+    .tier-t5 .shop-tag:hover { border-left-color: #c0c0c0; color: #e8e0d0; }
+
+    /* 空占位提示 */
+    .shop-tag.placeholder {
+      color: #2a2a2a;
+      border-color: #1e1e1e;
+      border-style: dashed;
+      background: transparent;
+      font-size: 12px;
+      letter-spacing: 0.5px;
+      cursor: default;
+    }
+    .shop-tag.placeholder:hover {
+      color: #2a2a2a;
+      border-color: #1e1e1e;
+      background: transparent;
+    }
+
+    /* ========== 底部 ========== */
+    .footer {
+      text-align: center;
+      margin-top: 48px;
+      font-size: 11px;
+      color: #222;
+      letter-spacing: 3px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- 标题 -->
+  <div class="header">
+    <div class="label">Beijing Food · NIUBI List</div>
+    <h1>北京吃的牛逼榜</h1>
+    <div class="subtitle">icceii主观评定 · 仅供参考</div>
+    <div class="divider"></div>
+  </div>
+
+  <!--
+    ===== 使用说明 =====
+    每个 <span class="shop-tag"> 就是一家店铺
+    在里面直接填写店名即可
+    每个 tier 里可以加任意多个 shop-tag
+    删掉 placeholder 那行，换成真实店名
+
+    增加店铺：复制一行 <span class="shop-tag">店名</span> 粘贴即可
+    删除店铺：删掉对应那行
+  -->
+
+  <!-- ===== T0 夯 ===== -->
+  <div class="tier tier-t0">
+    <div class="tier-header">
+      <div class="tier-badge">T0</div>
+      <div class="tier-title">夯</div>
+      <div class="tier-line"></div>
+    </div>
+    <div class="shop-grid">
+      <span class="shop-tag">潇湘阁</span>
+      <span class="shop-tag">龙人居</span>
+      <span class="shop-tag">金谷园(北邮店)</span>
+      <span class="shop-tag">沙胆彪</span>
+      <span class="shop-tag">鮨政</span>
+      <span class="shop-tag">寿司郎</span>
+      <span class="shop-tag">江边城外</span>
+      <!-- 继续添加 <span class="shop-tag">店名</span> -->
+    </div>
+  </div>
+
+  <!-- ===== T1 顶级 ===== -->
+  <div class="tier tier-t1">
+    <div class="tier-header">
+      <div class="tier-badge">T1</div>
+      <div class="tier-title">顶级</div>
+      <div class="tier-line"></div>
+    </div>
+    <div class="shop-grid">
+      <span class="shop-tag">我炒的菜</span>
+      <span class="shop-tag">麦当劳</span>
+      <span class="shop-tag">313羊庄</span>
+      <span class="shop-tag">海底捞</span>
+      <span class="shop-tag">管氏翅吧</span>
+      <span class="shop-tag">木屋烧烤</span>
+      <span class="shop-tag">很久以前</span>
+      <span class="shop-tag">锦府盐帮</span>
+      <span class="shop-tag">鲜谭</span>
+      <span class="shop-tag">阳坊</span>
+      <span class="shop-tag">蚝英雄</span>
+      <span class="shop-tag">风渡嘉荷</span>
+      <!-- 继续添加 <span class="shop-tag">店名</span> -->
+    </div>
+  </div>
+
+  <!-- ===== T2 人上人 ===== -->
+  <div class="tier tier-t2">
+    <div class="tier-header">
+      <div class="tier-badge">T2</div>
+      <div class="tier-title">人上人</div>
+      <div class="tier-line"></div>
+    </div>
+    <div class="shop-grid">
+      <span class="shop-tag">四季民福</span>
+      <span class="shop-tag">肯德基</span>
+      <span class="shop-tag">塔斯汀</span>
+      <span class="shop-tag">丰茂烤串</span>
+      <span class="shop-tag">南门涮肉</span>
+      <span class="shop-tag">聚宝源</span>
+      <span class="shop-tag">探鱼</span>
+      <span class="shop-tag">椒爱</span>
+      <span class="shop-tag">湘彬萱</span>
+      <span class="shop-tag">翻江</span>
+      <span class="shop-tag">卤校长</span>
+      <span class="shop-tag">袁老四</span>
+      <span class="shop-tag">富江南</span>
+      <span class="shop-tag">先启半步颠</span>
+      <span class="shop-tag">东来顺</span>
+      <span class="shop-tag">达尼罗叔叔</span>
+      <span class="shop-tag">外婆家</span>
+      <span class="shop-tag">下酒</span>
+      <span class="shop-tag">阿来鸡煲</span>
+      <span class="shop-tag">怡己</span>
+      <span class="shop-tag">牛角</span>
+      <span class="shop-tag">马路边边</span>
+      <span class="shop-tag">老屋川菜</span>
+      <span class="shop-tag">老诚一锅</span>
+      <!-- 继续添加 <span class="shop-tag">店名</span> -->
+    </div>
+  </div>
+
+  <!-- ===== T3 NPC ===== -->
+  <div class="tier tier-t3">
+    <div class="tier-header">
+      <div class="tier-badge">T3</div>
+      <div class="tier-title">NPC</div>
+      <div class="tier-line"></div>
+    </div>
+    <div class="shop-grid">
+      <span class="shop-tag">中央电视塔旋转餐厅</span>
+      <span class="shop-tag">汉堡王</span>
+      <span class="shop-tag">裕六六</span>
+      <span class="shop-tag">半天妖</span>
+      <span class="shop-tag">一味一诚</span>
+      <span class="shop-tag">烤鱼舫</span>
+      <span class="shop-tag">费大厨</span>
+      <span class="shop-tag">匠熙小馆</span>
+      <span class="shop-tag">紫光园</span>
+      <span class="shop-tag">大门凤</span>
+      <span class="shop-tag">新派铁锅炖</span>
+      <span class="shop-tag">呷哺呷哺</span>
+      <span class="shop-tag">峨眉酒家</span>
+      <span class="shop-tag">达美乐</span>
+      <span class="shop-tag">必胜客</span>
+      <span class="shop-tag">胖哥俩</span>
+      <span class="shop-tag">局气</span>
+      <span class="shop-tag">门框胡同卤煮</span>
+      <!-- 继续添加 <span class="shop-tag">店名</span> -->
+    </div>
+  </div>
+
+  <!-- ===== T5 拉完了 ===== -->
+  <div class="tier tier-t5">
+    <div class="tier-header">
+      <div class="tier-badge">T5</div>
+      <div class="tier-title">拉完了</div>
+      <div class="tier-line"></div>
+    </div>
+    <div class="shop-grid">
+      <span class="shop-tag">豆汁</span>
+      <span class="shop-tag">西贝</span>
+      <span class="shop-tag">方砖厂</span>
+      <!-- 继续添加 <span class="shop-tag">店名</span> -->
+    </div>
+  </div>
+
+  <div class="footer">— 北京美食 Tier List —</div>
+
+</div>
+</body>
+</html>
